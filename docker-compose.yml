@@ -8,7 +8,7 @@ services:
       - "5001:5000"
     environment:
       - FLASK_ENV=production
-      - MONGO_URI=mongodb+srv://abdulraheemarhex:hEllo911@arhex.gfw1x2y.mongodb.net/job_scrapper?retryWrites=true&w=majority&appName=arhex
+      - MONGO_URI="mongodb://mongo:27017/job_scrapper"
     depends_on:
       - ats
     restart: always
