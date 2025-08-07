@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: job_scraper_web
+    ports:
+      - "5001:5000"
+    environment:
+      - FLASK_ENV=production
+      - MONGO_URI=mongodb+srv://abdulraheemarhex:hEllo911@arhex.gfw1x2y.mongodb.net/job_scrapper?retryWrites=true&w=majority&appName=arhex
+    depends_on:
+      - ats
+    restart: always
+
+  ats:
+    build:
+      context: ./resume-ats-checker
+    container_name: ats_checker
+    ports:
+      - "8002:8002"
+    restart: always 

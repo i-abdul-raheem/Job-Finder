@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>German Student Job Finder</title>
+    
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3186788470075972"
+     crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header-full">
+        <div class="header-background"></div>
+        <div class="container">
+            <div class="row align-items-center header-content">
+                <div class="col-lg-8 col-md-7">
+                    <div class="header-main">
+                        <h1 class="header-title">
+                            <i class="fas fa-search"></i> Germany Job Finder
+                        </h1>
+                        <p class="header-subtitle">Find open job positions in Germany</p>
+                        <div class="header-features">
+                            <span class="feature-item">
+                                <i class="fas fa-briefcase"></i> Multi-Platform Search
+                            </span>
+                            <span class="feature-item">
+                                <i class="fas fa-chart-line"></i> ATS Scoring
+                            </span>
+                            <span class="feature-item">
+                                <i class="fas fa-map-marker-alt"></i> Location Based
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-5">
+                    <div class="user-section">
+                        <div class="user-info">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="user-details">
+                                <span class="user-name">{{ current_user.name }}</span>
+                                <span class="user-status">Welcome back!</span>
+                            </div>
+                        </div>
+                        <a href="{{ url_for('logout') }}" class="btn btn-danger btn-sm">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+            </header>
+
+        <div class="container-fluid">
+        <!-- Search Form -->
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card fade-in-up">
+                        <div class="card-header">
+                            <h5 class="mb-0 gradient-text">
+                                <i class="fas fa-filter"></i> Search Criteria
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="searchForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-4">
+                                        <label for="state" class="form-label">State (Bundesland)</label>
+                                        <select class="form-select" id="state" name="state">
+                                            <option value="">Select a state</option>
+                                            <option value="Baden-Württemberg">Baden-Württemberg</option>
+                                            <option value="Bavaria">Bavaria</option>
+                                            <option value="Berlin">Berlin</option>
+                                            <option value="Brandenburg">Brandenburg</option>
+                                            <option value="Bremen">Bremen</option>
+                                            <option value="Hamburg">Hamburg</option>
+                                            <option value="Hesse">Hesse</option>
+                                            <option value="Lower Saxony">Lower Saxony</option>
+                                            <option value="Mecklenburg-Vorpommern">Mecklenburg-Vorpommern</option>
+                                            <option value="North Rhine-Westphalia">North Rhine-Westphalia</option>
+                                            <option value="Rhineland-Palatinate">Rhineland-Palatinate</option>
+                                            <option value="Saarland">Saarland</option>
+                                            <option value="Saxony">Saxony</option>
+                                            <option value="Saxony-Anhalt">Saxony-Anhalt</option>
+                                            <option value="Schleswig-Holstein">Schleswig-Holstein</option>
+                                            <option value="Thuringia">Thuringia</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-4">
+                                        <label for="area" class="form-label">Area/City (optional if state selected)</label>
+                                        <select class="form-select" id="area" name="area">
+                                            <option value="">Select a city</option>
+                                            <option value="Aachen">Aachen</option>
+                                            <option value="Augsburg">Augsburg</option>
+                                            <option value="Bamberg">Bamberg</option>
+                                            <option value="Bayreuth">Bayreuth</option>
+                                            <option value="Berlin">Berlin</option>
+                                            <option value="Bielefeld">Bielefeld</option>
+                                            <option value="Bochum">Bochum</option>
+                                            <option value="Bonn">Bonn</option>
+                                            <option value="Braunschweig">Braunschweig</option>
+                                            <option value="Bremen">Bremen</option>
+                                            <option value="Bremerhaven">Bremerhaven</option>
+                                            <option value="Chemnitz">Chemnitz</option>
+                                            <option value="Cottbus">Cottbus</option>
+                                            <option value="Darmstadt">Darmstadt</option>
+                                            <option value="Dortmund">Dortmund</option>
+                                            <option value="Dresden">Dresden</option>
+                                            <option value="Duisburg">Duisburg</option>
+                                            <option value="Düsseldorf">Düsseldorf</option>
+                                            <option value="Erfurt">Erfurt</option>
+                                            <option value="Erlangen">Erlangen</option>
+                                            <option value="Essen">Essen</option>
+                                            <option value="Flensburg">Flensburg</option>
+                                            <option value="Frankfurt">Frankfurt</option>
+                                            <option value="Freiburg">Freiburg</option>
+                                            <option value="Fürth">Fürth</option>
+                                            <option value="Gelsenkirchen">Gelsenkirchen</option>
+                                            <option value="Göttingen">Göttingen</option>
+                                            <option value="Hagen">Hagen</option>
+                                            <option value="Halle">Halle</option>
+                                            <option value="Hamburg">Hamburg</option>
+                                            <option value="Hamm">Hamm</option>
+                                            <option value="Hanover">Hanover</option>
+                                            <option value="Heidelberg">Heidelberg</option>
+                                            <option value="Heilbronn">Heilbronn</option>
+                                            <option value="Herne">Herne</option>
+                                            <option value="Hildesheim">Hildesheim</option>
+                                            <option value="Ingolstadt">Ingolstadt</option>
+                                            <option value="Jena">Jena</option>
+                                            <option value="Kaiserslautern">Kaiserslautern</option>
+                                            <option value="Karlsruhe">Karlsruhe</option>
+                                            <option value="Kassel">Kassel</option>
+                                            <option value="Kiel">Kiel</option>
+                                            <option value="Koblenz">Koblenz</option>
+                                            <option value="Krefeld">Krefeld</option>
+                                            <option value="Leipzig">Leipzig</option>
+                                            <option value="Leverkusen">Leverkusen</option>
+                                            <option value="Lübeck">Lübeck</option>
+                                            <option value="Ludwigshafen">Ludwigshafen</option>
+                                            <option value="Magdeburg">Magdeburg</option>
+                                            <option value="Mainz">Mainz</option>
+                                            <option value="Mannheim">Mannheim</option>
+                                            <option value="Moers">Moers</option>
+                                            <option value="Mönchengladbach">Mönchengladbach</option>
+                                            <option value="Mülheim">Mülheim</option>
+                                            <option value="Munich">Munich</option>
+                                            <option value="Münster">Münster</option>
+                                            <option value="Neuss">Neuss</option>
+                                            <option value="Nuremberg">Nuremberg</option>
+                                            <option value="Oberhausen">Oberhausen</option>
+                                            <option value="Offenbach">Offenbach</option>
+                                            <option value="Oldenburg">Oldenburg</option>
+                                            <option value="Osnabrück">Osnabrück</option>
+                                            <option value="Paderborn">Paderborn</option>
+                                            <option value="Pforzheim">Pforzheim</option>
+                                            <option value="Potsdam">Potsdam</option>
+                                            <option value="Recklinghausen">Recklinghausen</option>
+                                            <option value="Regensburg">Regensburg</option>
+                                            <option value="Remscheid">Remscheid</option>
+                                            <option value="Reutlingen">Reutlingen</option>
+                                            <option value="Rostock">Rostock</option>
+                                            <option value="Saarbrücken">Saarbrücken</option>
+                                            <option value="Salzgitter">Salzgitter</option>
+                                            <option value="Schwerin">Schwerin</option>
+                                            <option value="Siegen">Siegen</option>
+                                            <option value="Solingen">Solingen</option>
+                                            <option value="Stuttgart">Stuttgart</option>
+                                            <option value="Trier">Trier</option>
+                                            <option value="Ulm">Ulm</option>
+                                            <option value="Wiesbaden">Wiesbaden</option>
+                                            <option value="Wolfsburg">Wolfsburg</option>
+                                            <option value="Wuppertal">Wuppertal</option>
+                                            <option value="Würzburg">Würzburg</option>
+                                            <option value="Other/Any">Other/Any</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-4">
+                                        <label for="remote" class="form-label">Work Type</label>
+                                        <select class="form-select" id="remote" name="remote">
+                                            <option value="any">Any</option>
+                                            <option value="remote">Remote</option>
+                                            <option value="onsite">On-site</option>
+                                            <option value="hybrid">Hybrid</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-4">
+                                        <label for="field" class="form-label">Field</label>
+                                        <input type="text" class="form-control" id="field" name="field" placeholder="e.g., Data Science, Machine Learning, NLP" required>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mt-4">
+                                    <!-- Resume Section (Left) -->
+                                    <div class="resume-section">
+                                        <h6 class="mb-3">
+                                            <i class="fas fa-file-alt"></i> Resume for ATS Scoring
+                                        </h6>
+                                        {% if current_user.resume_filename %}
+                                            <div class="d-flex align-items-center">
+                                                <span class="text-success me-2">
+                                                    <i class="fas fa-check-circle"></i> Resume uploaded
+                                                </span>
+                                                <button class="btn btn-primary btn-sm me-1" onclick="previewResume()" title="Preview Resume">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="btn btn-outline-danger btn-sm" onclick="removeResume()" title="Remove Resume">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        {% else %}
+                                            <div class="d-flex align-items-center">
+                                                <span class="text-muted me-2">
+                                                    <i class="fas fa-exclamation-circle"></i> No resume uploaded
+                                                </span>
+                                                <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('resumeFile').click()" title="Upload Resume">
+                                                    <i class="fas fa-upload"></i> Upload Resume
+                                                </button>
+                                            </div>
+                                        {% endif %}
+                                        <input type="file" id="resumeFile" accept=".pdf,.doc,.docx" style="display: none;" onchange="uploadResume(this)">
+                                        <small class="text-muted d-block mt-1">Upload your resume to get ATS scores for job matches</small>
+                                    </div>
+                                    
+                                    <!-- Search Button (Right) -->
+                                    <div class="search-button-section">
+                                        <button type="submit" class="search-btn" id="searchButton">
+                                            <i class="fas fa-search"></i> Search Jobs
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ad Placement 1: After Search Form -->
+        <div class="container mt-4">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="ad-container text-center" data-ad-type="search-ad">
+                        <ins class="adsbygoogle"
+                             style="display:block"
+                             data-ad-client="ca-pub-3186788470075972"
+                             data-ad-slot="4964979035"
+                             data-ad-format="auto"
+                             data-full-width-responsive="true"></ins>
+                        <script>
+                             (adsbygoogle = window.adsbygoogle || []).push({});
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Progress -->
+        <div id="loadingProgress" class="text-center mt-5" style="display: none;">
+            <div class="card glass fade-in-up">
+                <div class="card-body text-center py-5">
+                    <h5 class="gradient-text mb-4">Searching for Jobs</h5>
+                    
+                    <!-- Progress Bar -->
+                    <div class="progress mb-4" style="height: 25px;">
+                        <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated" 
+                             role="progressbar" style="width: 0%" 
+                             aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                            <span id="progressText">0%</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Platform Status -->
+                    <div id="platformStatus" class="row text-start">
+                        <div class="col-md-6">
+                            <div class="platform-item mb-2" data-platform="LinkedIn">
+                                <i class="fas fa-circle text-muted"></i>
+                                <span class="ms-2">LinkedIn</span>
+                                <span class="badge bg-secondary ms-2">Waiting...</span>
+                            </div>
+                            <div class="platform-item mb-2" data-platform="Indeed">
+                                <i class="fas fa-circle text-muted"></i>
+                                <span class="ms-2">Indeed</span>
+                                <span class="badge bg-secondary ms-2">Waiting...</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="platform-item mb-2" data-platform="Xing">
+                                <i class="fas fa-circle text-muted"></i>
+                                <span class="ms-2">Xing</span>
+                                <span class="badge bg-secondary ms-2">Waiting...</span>
+                            </div>
+                            <div class="platform-item mb-2" data-platform="StepStone">
+                                <i class="fas fa-circle text-muted"></i>
+                                <span class="ms-2">StepStone</span>
+                                <span class="badge bg-secondary ms-2">Waiting...</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-muted mt-3">Searching across multiple platforms...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="container mt-5" style="display: none;">
+            <div class="row">
+                <div class="col-12">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 style="color: #fff;">
+                            <i class="fas fa-briefcase"></i> Job Results
+                        </h3>
+                        <div class="d-flex align-items-center gap-3">
+                            <button id="exportBtn" class="btn btn-primary">
+                                <i class="fas fa-download"></i> Export Results
+                            </button>
+                            <span id="jobCount" class="badge bg-primary fs-6"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="jobResults" class="row">
+                <!-- Job cards will be inserted here -->
+            </div>
+            
+            <!-- Ad Placement 2: After Job Results -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="ad-container text-center" data-ad-type="results-ad">
+                        <ins class="adsbygoogle"
+                             style="display:block"
+                             data-ad-client="ca-pub-3186788470075972"
+                             data-ad-slot="8080745893"
+                             data-ad-format="auto"
+                             data-full-width-responsive="true"></ins>
+                        <script>
+                             (adsbygoogle = window.adsbygoogle || []).push({});
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resume Preview Modal -->
+    <div class="modal fade" id="resumePreviewModal" tabindex="-1" aria-labelledby="resumePreviewModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="resumePreviewModalLabel">
+                        <i class="fas fa-file-alt"></i> Resume Preview
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="resumePreviewContent">
+                        <!-- Resume content will be loaded here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <a href="{{ url_for('download_resume') }}" class="btn btn-primary" id="downloadResumeBtn">
+                        <i class="fas fa-download"></i> Download
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/ads-config.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    
+    <!-- City-State Filtering JavaScript -->
+    <script>
+        // City to state mapping
+        const cityStateMap = {
+            'Aachen': 'North Rhine-Westphalia',
+            'Augsburg': 'Bavaria',
+            'Bamberg': 'Bavaria',
+            'Bayreuth': 'Bavaria',
+            'Berlin': 'Berlin',
+            'Bielefeld': 'North Rhine-Westphalia',
+            'Bochum': 'North Rhine-Westphalia',
+            'Bonn': 'North Rhine-Westphalia',
+            'Braunschweig': 'Lower Saxony',
+            'Bremen': 'Bremen',
+            'Bremerhaven': 'Bremen',
+            'Chemnitz': 'Saxony',
+            'Cottbus': 'Brandenburg',
+            'Darmstadt': 'Hesse',
+            'Dortmund': 'North Rhine-Westphalia',
+            'Dresden': 'Saxony',
+            'Duisburg': 'North Rhine-Westphalia',
+            'Düsseldorf': 'North Rhine-Westphalia',
+            'Erfurt': 'Thuringia',
+            'Erlangen': 'Bavaria',
+            'Essen': 'North Rhine-Westphalia',
+            'Flensburg': 'Schleswig-Holstein',
+            'Frankfurt': 'Hesse',
+            'Freiburg': 'Baden-Württemberg',
+            'Fürth': 'Bavaria',
+            'Gelsenkirchen': 'North Rhine-Westphalia',
+            'Göttingen': 'Lower Saxony',
+            'Hagen': 'North Rhine-Westphalia',
+            'Halle': 'Saxony-Anhalt',
+            'Hamburg': 'Hamburg',
+            'Hamm': 'North Rhine-Westphalia',
+            'Hanover': 'Lower Saxony',
+            'Heidelberg': 'Baden-Württemberg',
+            'Heilbronn': 'Baden-Württemberg',
+            'Herne': 'North Rhine-Westphalia',
+            'Hildesheim': 'Lower Saxony',
+            'Ingolstadt': 'Bavaria',
+            'Jena': 'Thuringia',
+            'Kaiserslautern': 'Rhineland-Palatinate',
+            'Karlsruhe': 'Baden-Württemberg',
+            'Kassel': 'Hesse',
+            'Kiel': 'Schleswig-Holstein',
+            'Marburg': 'Hesse',
+            'Koblenz': 'Rhineland-Palatinate',
+            'Krefeld': 'North Rhine-Westphalia',
+            'Leipzig': 'Saxony',
+            'Leverkusen': 'North Rhine-Westphalia',
+            'Lübeck': 'Schleswig-Holstein',
+            'Ludwigshafen': 'Rhineland-Palatinate',
+            'Magdeburg': 'Saxony-Anhalt',
+            'Mainz': 'Rhineland-Palatinate',
+            'Mannheim': 'Baden-Württemberg',
+            'Moers': 'North Rhine-Westphalia',
+            'Mönchengladbach': 'North Rhine-Westphalia',
+            'Mülheim': 'North Rhine-Westphalia',
+            'Munich': 'Bavaria',
+            'Münster': 'North Rhine-Westphalia',
+            'Neuss': 'North Rhine-Westphalia',
+            'Nuremberg': 'Bavaria',
+            'Oberhausen': 'North Rhine-Westphalia',
+            'Offenbach': 'Hesse',
+            'Oldenburg': 'Lower Saxony',
+            'Osnabrück': 'Lower Saxony',
+            'Paderborn': 'North Rhine-Westphalia',
+            'Pforzheim': 'Baden-Württemberg',
+            'Potsdam': 'Brandenburg',
+            'Recklinghausen': 'North Rhine-Westphalia',
+            'Regensburg': 'Bavaria',
+            'Remscheid': 'North Rhine-Westphalia',
+            'Reutlingen': 'Baden-Württemberg',
+            'Rostock': 'Mecklenburg-Vorpommern',
+            'Saarbrücken': 'Saarland',
+            'Salzgitter': 'Lower Saxony',
+            'Schwerin': 'Mecklenburg-Vorpommern',
+            'Siegen': 'North Rhine-Westphalia',
+            'Solingen': 'North Rhine-Westphalia',
+            'Stuttgart': 'Baden-Württemberg',
+            'Trier': 'Rhineland-Palatinate',
+            'Ulm': 'Baden-Württemberg',
+            'Wiesbaden': 'Hesse',
+            'Wolfsburg': 'Lower Saxony',
+            'Wuppertal': 'North Rhine-Westphalia',
+            'Würzburg': 'Bavaria'
+        };
+
+        // Function to filter cities based on selected state
+        function filterCitiesByState() {
+            const stateSelect = document.getElementById('state');
+            const areaSelect = document.getElementById('area');
+            const selectedState = stateSelect.value;
+            
+            // Clear current city options except the first "Select a city" option
+            areaSelect.innerHTML = '<option value="">Select a city</option>';
+            
+            if (selectedState) {
+                // Filter cities for the selected state
+                const citiesInState = Object.keys(cityStateMap).filter(city => 
+                    cityStateMap[city] === selectedState
+                );
+                
+                // Add filtered cities to the dropdown
+                citiesInState.forEach(city => {
+                    const option = document.createElement('option');
+                    option.value = city;
+                    option.textContent = city;
+                    areaSelect.appendChild(option);
+                });
+                
+                // Add "Other/Any" option for the selected state
+                const otherOption = document.createElement('option');
+                otherOption.value = 'Other/Any';
+                otherOption.textContent = 'Other/Any';
+                areaSelect.appendChild(otherOption);
+            } else {
+                // If no state is selected, show all cities
+                Object.keys(cityStateMap).forEach(city => {
+                    const option = document.createElement('option');
+                    option.value = city;
+                    option.textContent = city;
+                    areaSelect.appendChild(option);
+                });
+                
+                // Add "Other/Any" option
+                const otherOption = document.createElement('option');
+                otherOption.value = 'Other/Any';
+                otherOption.textContent = 'Other/Any';
+                areaSelect.appendChild(otherOption);
+            }
+        }
+
+        // Add event listener to state select
+        document.addEventListener('DOMContentLoaded', function() {
+            const stateSelect = document.getElementById('state');
+            if (stateSelect) {
+                stateSelect.addEventListener('change', filterCitiesByState);
+            }
+            
+            // Sticky header functionality
+            const header = document.querySelector('.header-full');
+            let lastScrollTop = 0;
+            
+            window.addEventListener('scroll', function() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                
+                if (scrollTop > 100) {
+                    // Add sticky class when scrolled down
+                    header.classList.add('sticky');
+                    document.body.classList.add('has-sticky-header');
+                } else {
+                    // Remove sticky class when at top
+                    header.classList.remove('sticky');
+                    document.body.classList.remove('has-sticky-header');
+                }
+                
+                lastScrollTop = scrollTop;
+            });
+            
+            // Ensure search button doesn't interfere with other elements
+            const searchButton = document.getElementById('searchButton');
+            if (searchButton) {
+                searchButton.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    // Let the form submission handle the search
+                });
+            }
+            
+            // Initialize ads
+            initializeAds();
+        });
+
+        // Ad Management Functions - Now using AdManager
+        function initializeAds() {
+            // AdManager is initialized in ads-config.js
+            if (window.adManager) {
+                window.adManager.init();
+            }
+        }
+
+        function showAd(adType) {
+            if (window.adManager) {
+                window.adManager.showAd(adType);
+            }
+        }
+
+        function showATSAd() {
+            if (window.adManager) {
+                window.adManager.showATSAd();
+            }
+        }
+
+        function showSearchAd() {
+            if (window.adManager) {
+                window.adManager.showSearchAd();
+            }
+        }
+
+        // Override the existing ATS button click to show ads
+        function originalATSButtonClick(jobId) {
+            // Show ATS ad before processing
+            showATSAd();
+            
+            // Continue with original ATS functionality
+            fetchATSScore(jobId);
+        }
+    </script>
+    
+    <!-- Resume Upload/Remove JavaScript -->
+    <script>
+        function uploadResume(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                const formData = new FormData();
+                formData.append('resume', file);
+                
+                // Show loading state
+                const uploadBtn = document.querySelector('[onclick*="resumeFile"]');
+                const originalText = uploadBtn.innerHTML;
+                uploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+                uploadBtn.disabled = true;
+                
+                fetch('/upload_resume', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Show success message
+                        showAlert('Resume uploaded successfully!', 'success');
+                        // Update resume status and refresh job cards
+                        if (typeof updateResumeStatus === 'function') {
+                            updateResumeStatus(true);
+                        }
+                        // Reload page to update the UI
+                        setTimeout(() => {
+                            location.reload();
+                        }, 1000);
+                    } else {
+                        showAlert(data.error || 'Upload failed', 'error');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showAlert('Upload failed. Please try again.', 'error');
+                })
+                .finally(() => {
+                    // Reset button state
+                    uploadBtn.innerHTML = originalText;
+                    uploadBtn.disabled = false;
+                    // Clear file input
+                    input.value = '';
+                });
+            }
+        }
+        
+        function removeResume() {
+            if (confirm('Are you sure you want to remove your resume?')) {
+                fetch('/remove_resume', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        showAlert('Resume removed successfully!', 'success');
+                        // Update resume status and refresh job cards
+                        if (typeof updateResumeStatus === 'function') {
+                            updateResumeStatus(false);
+                        }
+                        // Reload page to update the UI
+                        setTimeout(() => {
+                            location.reload();
+                        }, 1000);
+                    } else {
+                        showAlert(data.error || 'Remove failed', 'error');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showAlert('Remove failed. Please try again.', 'error');
+                });
+            }
+        }
+        
+        function showAlert(message, type) {
+            // Create alert element
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type === 'error' ? 'danger' : type} alert-dismissible fade show position-fixed`;
+            alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            // Add to page
+            document.body.appendChild(alertDiv);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (alertDiv.parentNode) {
+                    alertDiv.remove();
+                }
+            }, 5000);
+        }
+        
+        function previewResume() {
+            // Show loading state in modal
+            const modal = new bootstrap.Modal(document.getElementById('resumePreviewModal'));
+            const contentDiv = document.getElementById('resumePreviewContent');
+            contentDiv.innerHTML = `
+                <div class="text-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2">Loading resume preview...</p>
+                </div>
+            `;
+            modal.show();
+            
+            // Fetch resume content
+            fetch('/preview_resume')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Create preview based on file type
+                        const filename = data.filename.toLowerCase();
+                        const content = data.content;
+                        
+                        if (filename.endsWith('.pdf')) {
+                            // PDF preview using embedded viewer
+                            contentDiv.innerHTML = `
+                                <div class="ratio ratio-16x9">
+                                    <embed src="data:application/pdf;base64,${content}" 
+                                           type="application/pdf" 
+                                           width="100%" 
+                                           height="600px">
+                                </div>
+                            `;
+                        } else if (filename.endsWith('.doc') || filename.endsWith('.docx')) {
+                            // For Word documents, show a message with download option
+                            contentDiv.innerHTML = `
+                                <div class="text-center p-4">
+                                    <i class="fas fa-file-word fa-3x text-primary mb-3"></i>
+                                    <h5>Word Document Preview</h5>
+                                    <p class="text-muted">
+                                        Preview is not available for Word documents (.doc/.docx). 
+                                        Please download the file to view it.
+                                    </p>
+                                    <a href="/download_resume" class="btn btn-primary">
+                                        <i class="fas fa-download"></i> Download Resume
+                                    </a>
+                                </div>
+                            `;
+                        } else {
+                            // Fallback for other file types
+                            contentDiv.innerHTML = `
+                                <div class="text-center p-4">
+                                    <i class="fas fa-file fa-3x text-muted mb-3"></i>
+                                    <h5>File Preview</h5>
+                                    <p class="text-muted">
+                                        Preview is not available for this file type. 
+                                        Please download the file to view it.
+                                    </p>
+                                    <a href="/download_resume" class="btn btn-primary">
+                                        <i class="fas fa-download"></i> Download Resume
+                                    </a>
+                                </div>
+                            `;
+                        }
+                    } else {
+                        contentDiv.innerHTML = `
+                            <div class="text-center p-4">
+                                <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                                <h5>Error Loading Preview</h5>
+                                <p class="text-muted">${data.error || 'Failed to load resume preview'}</p>
+                            </div>
+                        `;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    contentDiv.innerHTML = `
+                        <div class="text-center p-4">
+                            <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                            <h5>Error Loading Preview</h5>
+                            <p class="text-muted">Failed to load resume preview. Please try again.</p>
+                        </div>
+                    `;
+                });
+        }
+    </script>
+</body>
+</html> 
